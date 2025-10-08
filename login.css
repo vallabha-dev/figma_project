@@ -1,0 +1,115 @@
+/* 🌐 General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f7f9fc;
+  color: #333;
+}
+
+/* 🌈 LOGIN PAGE */
+.login-body {
+  background: url("https://www.univariety.com/blog/wp-content/uploads/2014/08/motivational-goals.jpg") center/cover no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#login-page {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2.5rem 3rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  width: 350px;
+  text-align: center;
+  animation: fadeIn 0.8s ease-in;
+}
+
+#login-page h2 {
+  margin-bottom: 1rem;
+  color: #222;
+  font-weight: 600;
+}
+
+#login-form input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+#login-form input:focus {
+  border-color: #0066ff;
+  box-shadow: 0 0 5px rgba(0, 102, 255, 0.4);
+  outline: none;
+}
+
+#login-form button {
+  width: 90%;
+  padding: 8px;
+  background: linear-gradient(90deg, #0052d4, #4364f7, #6fb1fc);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#login-form button:hover {
+  background: linear-gradient(90deg, #0044b3, #3b55e0, #5fa1e0);
+}
+/* Sign Up Button Styling */
+#signup-btn {
+  width: 90%;
+  padding: 10px;
+  background: linear-gradient(90deg, #0052d4, #4364f7, #6fb1fc);
+  margin-top: 10px;
+  border: 3px solid #7886c5;
+  border-radius: 8px;
+  color: #4364f7;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#signup-btn:hover {
+  background: #4364f7;
+  color: #d4cbcb;
+  border-color: #4364f7;
+}
+
+
+.error {
+  color: #e74c3c;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+/* 🌟 Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 Responsive */
+@media (max-width: 480px) {
+  #login-page {
+    width: 90%;
+    padding: 2rem;
+  }
+}

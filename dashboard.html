@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body class="dashboard-body">
+  <section id="dashboard-page" class="page">
+    <header class="header">
+      <h2 id="welcome-text">Dashboard</h2>
+      <button id="logout-btn">Logout</button>
+    </header>
+
+    <aside class="sidebar">
+      <button data-tab="subscribers" class="active">👥 Subscribers</button>
+    </aside>
+
+    <main class="main-content">
+      <div id="subscribers-tab" class="tab active">
+        <h3>Subscribers</h3>
+        <p>Manage your subscriber list</p>
+        <form id="add-form">
+          <input type="text" id="sub-name" placeholder="Subscriber Name" required />
+          <input type="email" id="sub-email" placeholder="Subscriber Email" required />
+          <button type="submit" id="add-btn">Add Subscriber</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Date Added</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="subscriber-table"></tbody>
+        </table>
+      </div>
+    </main>
+  </section>
+
+  <script>
+    const currentUser = localStorage.getItem("currentUser");
+    if (!currentUser) {
+      window.location.href = "login.html";
+    }
+
+    document.getElementById("welcome-text").textContent = `Welcome, ${currentUser}!`;
+
+    // Load subscribers for this user
+    function loadSubscribers() {
+      const tbody = document.getElementById("subscriber-table");
+      const subs = JSON.parse(localStorage.getItem(`subscribers_${currentUser}`)) || [];
+      tbody.innerHTML = "";
+      subs.forEach((s, i) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${s.name}</td>
+          <td>${s.email}</td>
+          <td>${new Date(s.date).toLocaleDateString()}</td>
+          <td><button class="delete-btn" data-index="${i}">🗑️</button></td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    loadSubscribers();
+
+    // Add subscriber
+    document.getElementById("add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("sub-name").value.trim();
+      const email = document.getElementById("sub-email").value.trim();
+
+      if (!name || !email) return;
+
+      const newSub = { name, email, date: new Date().toISOString() };
+      const subs = JSON.parse(localStorage.getItem(`subscribers_${currentUser}`)) || [];
+      subs.push(newSub);
+      localStorage.setItem(`subscribers_${currentUser}`, JSON.stringify(subs));
+      loadSubscribers();
+
+      document.getElementById("add-form").reset();
+    });
+
+    // Delete subscriber
+    document.getElementById("subscriber-table").addEventListener("click", (e) => {
+      if (e.target.classList.contains("delete-btn")) {
+        const index = e.target.getAttribute("data-index");
+        const subs = JSON.parse(localStorage.getItem(`subscribers_${currentUser}`)) || [];
+        subs.splice(index, 1);
+        localStorage.setItem(`subscribers_${currentUser}`, JSON.stringify(subs));
+        loadSubscribers();
+      }
+    });
+
+    // Logout
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      localStorage.removeItem("currentUser");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
